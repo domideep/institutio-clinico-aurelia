@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-white: #ffffff;
+  --color-surface-clinical: #f4f6f8;
+  --color-surface: #f4f6f8;
+  --color-surface-container-low: #ebf5ff;
+  --color-surface-container: #e4effb;
+  --color-surface-container-highest: #d8e4f0;
+  --color-surface-variant: #d8e4f0;
+  --color-on-surface: #121d25;
+  --color-on-surface-variant: #3e4949;
+  --color-primary: #168c91;
+  --color-primary-container: #127175;
+  --color-primary-fixed: #90f2f7;
+  --color-on-primary: #ffffff;
+  --color-secondary: #46617d;
+  --color-tertiary: #00843d;
+  --color-emergency-red: #d40311;
+  --color-outline: #6e797a;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background-color: #f4f6f8;
+    color: #29343d;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.clinical-card {
+  background-color: #ffffff;
+  border: 1px solid #dce4ec;
+  transition: box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clinical-card-interactive:hover {
+  border-color: #b8c8d8;
+  box-shadow: 0 8px 24px -4px rgba(18, 48, 74, 0.06),
+    0 2px 6px -1px rgba(18, 48, 74, 0.04);
+}
+
+.clinical-input {
+  color: #29343d;
+  background-color: #ffffff;
+  border: 1px solid #dce4ec;
+  border-radius: 0.25rem;
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+
+.clinical-input::placeholder {
+  color: #6b7c8c;
+}
+
+.clinical-input:focus {
+  border-color: #168c91;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(22, 140, 145, 0.12);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
